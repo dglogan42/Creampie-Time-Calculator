@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Track your cycle, predict ovulation, and find your most fertile days." />
+  <title>Creampie Time Calculator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header-inner">
+        <div class="brand">
+          <span class="brand-icon" aria-hidden="true">🌸</span>
+          <div>
+            <h1>Creampie Time Calculator</h1>
+            <p class="tagline">Know your cycle. Time it right.</p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="card input-card" aria-labelledby="input-heading">
+        <h2 id="input-heading">Your cycle info</h2>
+        <form id="cycle-form" class="cycle-form" novalidate>
+          <div class="form-grid">
+            <label class="field">
+              <span class="field-label">First day of last period</span>
+              <input type="date" id="last-period" name="lastPeriod" required />
+            </label>
+
+            <label class="field">
+              <span class="field-label">Average cycle length</span>
+              <div class="slider-row">
+                <input type="range" id="cycle-length" name="cycleLength" min="21" max="45" value="28" />
+                <output id="cycle-length-value" for="cycle-length">28 days</output>
+              </div>
+            </label>
+
+            <label class="field">
+              <span class="field-label">Average period length</span>
+              <div class="slider-row">
+                <input type="range" id="period-length" name="periodLength" min="2" max="10" value="5" />
+                <output id="period-length-value" for="period-length">5 days</output>
+              </div>
+            </label>
+
+            <details class="advanced">
+              <summary>Advanced settings</summary>
+              <label class="field">
+                <span class="field-label">Luteal phase length</span>
+                <div class="slider-row">
+                  <input type="range" id="luteal-phase" name="lutealPhase" min="10" max="16" value="14" />
+                  <output id="luteal-phase-value" for="luteal-phase">14 days</output>
+                </div>
+                <span class="field-hint">Days from ovulation to next period. Usually 12–16 days.</span>
+              </label>
+            </details>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Calculate fertile window</button>
+        </form>
+      </section>
+
+      <section id="results" class="results hidden" aria-live="polite">
+        <div id="status-banner" class="status-banner"></div>
+
+        <div class="results-grid">
+          <article class="card highlight-card" id="fertile-card">
+            <h3>Best time to conceive</h3>
+            <p class="big-date" id="fertile-range"></p>
+            <p class="subtext" id="fertile-detail"></p>
+            <div class="countdown" id="countdown"></div>
+          </article>
+
+          <article class="card">
+            <h3>Ovulation day</h3>
+            <p class="big-date" id="ovulation-date"></p>
+            <p class="subtext" id="ovulation-detail"></p>
+          </article>
+
+          <article class="card">
+            <h3>Next period</h3>
+            <p class="big-date" id="next-period"></p>
+            <p class="subtext" id="cycle-day"></p>
+          </article>
+        </div>
+
+        <section class="card calendar-card">
+          <div class="calendar-header">
+            <button type="button" class="btn-icon" id="prev-month" aria-label="Previous month">‹</button>
+            <h3 id="calendar-title"></h3>
+            <button type="button" class="btn-icon" id="next-month" aria-label="Next month">›</button>
+          </div>
+          <div class="calendar-legend">
+            <span class="legend-item"><span class="dot period"></span> Period</span>
+            <span class="legend-item"><span class="dot fertile"></span> Fertile</span>
+            <span class="legend-item"><span class="dot ovulation"></span> Ovulation</span>
+            <span class="legend-item"><span class="dot today"></span> Today</span>
+          </div>
+          <div class="calendar" id="calendar" role="grid" aria-labelledby="calendar-title"></div>
+        </section>
+
+        <section class="card timeline-card">
+          <h3>Upcoming cycles</h3>
+          <div id="upcoming-cycles" class="upcoming-list"></div>
+        </section>
+
+        <section class="card tips-card">
+          <h3>Tips for conception</h3>
+          <ul class="tips-list">
+            <li>Have sex every 1–2 days during your fertile window for the best chance.</li>
+            <li>Sperm can live up to 5 days — timing before ovulation matters most.</li>
+            <li>The egg is viable for about 12–24 hours after ovulation.</li>
+            <li>Track basal body temperature or use ovulation tests for more accuracy.</li>
+            <li>Stress, illness, and travel can shift ovulation — recalculate if your cycle changes.</li>
+          </ul>
+          <p class="disclaimer">
+            This calculator estimates ovulation based on average cycle patterns. It is not medical advice.
+            Consult your doctor if you have irregular cycles or difficulty conceiving.
+          </p>
+        </section>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Made with care · Your data stays in your browser</p>
+    </footer>
+  </div>
+
+  <div id="cream-alert" class="cream-alert hidden" role="alertdialog" aria-labelledby="cream-alert-title" aria-modal="true">
+    <div class="cream-alert-backdrop"></div>
+    <div class="cream-alert-panel">
+      <button type="button" class="cream-alert-close" id="cream-alert-close" aria-label="Dismiss alert">×</button>
+      <img
+        src="assets/creampie-alert.gif"
+        alt="Animated cream pie being filled with whipped cream from a can"
+        class="cream-alert-gif"
+        width="240"
+        height="240"
+      />
+      <h2 id="cream-alert-title" class="cream-alert-title">Time to load the cream!</h2>
+      <p id="cream-alert-message" class="cream-alert-message"></p>
+      <button type="button" class="btn btn-primary cream-alert-btn" id="cream-alert-ok">Got it!</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
