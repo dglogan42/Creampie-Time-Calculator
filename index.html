@@ -2,11 +2,20 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="description" content="Track your cycle, predict ovulation, and find your most fertile days." />
   <title>Creampie Time Calculator</title>
   <link rel="stylesheet" href="styles.css" />
-</head>
+    <meta name="theme-color" content="#e91e8c" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Creampie Tim" />
+    <meta name="application-name" content="Creampie Time Calculator" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="icons/icon-180.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  </head>
 <body>
   <div class="app">
     <header class="header">
@@ -148,5 +157,18 @@
   </div>
 
   <script src="app.js"></script>
-</body>
+
+    <div class="install-prompt" id="installPrompt" hidden role="dialog" aria-label="Install app">
+      <div class="install-prompt__body">
+        <strong>Install this app</strong>
+        <p data-install-text>Add to your home screen for offline use on any device.</p>
+      </div>
+      <div class="install-prompt__actions">
+        <button type="button" data-install hidden>Install</button>
+        <button type="button" data-dismiss>Not now</button>
+      </div>
+    </div>
+
+      <script type="module" src="install.js"></script>
+  </body>
 </html>
